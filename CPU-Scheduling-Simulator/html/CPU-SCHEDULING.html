@@ -70,7 +70,7 @@
         <div class="gantt-wrap">
             <div id="gantt" class="gantt"></div>
           </div>
-        <p class="note">Gray blocks = CPU idle. Time markers are in ms.</p>
+        <p class="note">Times are in ms. Idle = CPU waiting.</p>
       </div>
 
       <div class="card">
@@ -80,9 +80,6 @@
                <thead>
               <tr>
                 <th>Process</th>
-                <th>AT (ms)</th>
-                 <th>BT (ms)</th>
-                <th>Priority</th>
                 <th>CT (ms)</th>
                 <th>TAT (ms)</th>
                  <th>WT (ms)</th>
@@ -96,12 +93,10 @@
       <div class="card">
         <h2>Summary</h2>
         <div class="summary">
-            <div class="stat"><span>Total Waiting Time (TWT)</span><strong id="twt"></strong></div>
-          <div class="stat"><span>Average Waiting Time (AWT)</span><strong id="awt"></strong></div>
-           <div class="stat"><span>Total Turnaround Time (TTAT)</span><strong id="ttat"></strong></div>
-          <div class="stat"><span>Average Turnaround Time (ATAT)</span><strong id="atat"></strong></div>
+<div class="stat"><span>Average Waiting Time (AWT)</span><strong id="awt"></strong></div>
+<div class="stat"><span>Average Turnaround Time (ATAT)</span><strong id="atat"></strong></div>
          </div>
-        <p class="note">TAT = CT − AT &nbsp;|&nbsp; WT = TAT − BT &nbsp;|&nbsp; Averages = Total ÷ number of processes</p>
+        
       </div>
        </section></dialog>
    </main>
@@ -112,6 +107,7 @@
    <script src="../js/app.js"></script>
 </body>
 </html>
+
 
 
 

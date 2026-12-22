@@ -71,41 +71,24 @@ function runSimulation() {
 function showResults(processes, completion) {
   var body = document.getElementById("resultBody");
   body.innerHTML = "";
-    var totalWT = 0;
+  var totalWT = 0;
   var totalTAT = 0;
-
 
   processes.forEach(function (p) {
     var ct = completion[p.id];
-       var tat = ct - p.at;     
+    var tat = ct - p.at;
     var wt = tat - p.bt;
     totalWT += wt;
     totalTAT += tat;
 
     var row = document.createElement("tr");
-     row.innerHTML =
-      "<td>" + p.id + "</td>" +
-      "<td>" + p.at + "</td>" +
-      "<td>" + p.bt + "</td>" +
-      "<td>" + p.pr + "</td>" +
-      "<td>" + ct + "</td>" +
-         "<td>" + tat + "</td>" +
-      "<td>" + wt + "</td>";
+    row.innerHTML = "<td>" + p.id + "</td><td>" + ct +
+      "</td><td>" + tat + "</td><td>" + wt + "</td>";
     body.appendChild(row);
   });
 
-  var totalRow = document.createElement("tr");
-  totalRow.innerHTML =
-     '<td colspan="5"><strong>Total</strong></td>' +
-    "<td><strong>" + totalTAT + "</strong></td>" +
-    "<td><strong>" + totalWT + "</strong></td>";
-  body.appendChild(totalRow);
-
-    var n = processes.length;
-    document.getElementById("twt").textContent = totalWT.toFixed(2) + " ms";
-   document.getElementById("awt").textContent = (totalWT / n).toFixed(2) + " ms";
-  document.getElementById("ttat").textContent = totalTAT.toFixed(2) + " ms";
-   document.getElementById("atat").textContent = (totalTAT / n).toFixed(2) + " ms";
+  document.getElementById("awt").textContent = (totalWT / processes.length).toFixed(2) + " ms";
+  document.getElementById("atat").textContent = (totalTAT / processes.length).toFixed(2) + " ms";
 }
 
 function drawGantt(segments) {
@@ -274,3 +257,5 @@ document.getElementById("openHelp").addEventListener("click", function () {
 document.getElementById("closeHelp").addEventListener("click", function () {
   document.getElementById("helpDialog").close();
 });
+
+
