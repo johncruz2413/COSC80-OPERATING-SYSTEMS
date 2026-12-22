@@ -129,3 +129,53 @@ function idNum(p) {
 
 
 
+
+function preemptive(processes, algorithm) {
+  var remaining = {};
+  var completion = {};
+  var gantt = [];
+  var time = 0;
+  var finished = 0;
+
+  processes.forEach(function (p) { remaining[p.id] = p.bt; });
+
+  while (finished < processes.length) {
+    var ready = processes.filter(function (p) {
+      return p.at <= time && remaining[p.id] > 0;
+    });
+
+    if (!ready.length) {
+      var next = Math.min.apply(null, processes.filter(function (p) {
+        return remaining[p.id] > 0;
+      }).map(function (p) { return p.at; }));
+      gantt.push({ id: "Idle", start: time, end: next });
+      time = next;
+      continue;
+    }
+
+    ready.sort(function (a, b) {
+      var difference = algorithm === "sjf"
+        ? remaining[a.id] - remaining[b.id] : a.pr - b.pr;
+      return difference || tieBreak(a, b);
+    });
+
+    var current = ready[0];
+    var end = time + remaining[current.id];
+    processes.forEach(function (p) {
+      if (remaining[p.id] > 0 && p.at > time && p.at < end) end = p.at;
+    });
+
+    var last = gantt[gantt.length - 1];
+    if (last && last.id === current.id && last.end === time) last.end = end;
+    else gantt.push({ id: current.id, start: time, end: end });
+
+    remaining[current.id] -= end - time;
+    time = end;
+    if (remaining[current.id] === 0) {
+      completion[current.id] = time;
+      finished++;
+    }
+  }
+
+  return { gantt: gantt, completion: completion };
+}

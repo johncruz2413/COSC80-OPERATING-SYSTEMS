@@ -13,7 +13,7 @@ var COLORS = ["#cccccc", "#bbbbbb", "#aaaaaa", "#d6d6d6", "#c7c7c7", "#b5b5b5", 
 var ALGO_NAMES = {
   fcfs: "First Come, First Served (FCFS)",
   sjf: "Shortest Job First (SJF)",
-  priority: "Priority (Non-preemptive)",
+  priority: "Priority",
     rr: "Round Robin (RR)"
 };
 
@@ -53,12 +53,14 @@ function runSimulation() {
   var processes = data.processes;
   var result;
   if (algorithm === "fcfs") result = fcfs(processes);
+  else if ((algorithm === "sjf" || algorithm === "priority") && document.getElementById("mode").value === "pre") result = preemptive(processes, algorithm);
   else if (algorithm === "sjf") result = sjf(processes);
   else if (algorithm === "priority") result = priority(processes);
   else result = roundRobin(processes, tq);
 
 
   var title = "Gantt Chart – " + ALGO_NAMES[algorithm];
+  if (algorithm === "sjf" || algorithm === "priority") title += document.getElementById("mode").value === "pre" ? " (Preemptive)" : " (Non-preemptive)";
   if (algorithm === "rr") title += " (TQ = " + tq + " ms)";
   document.getElementById("ganttTitle").textContent = title;
 
@@ -222,6 +224,7 @@ document.getElementById("runBtn").addEventListener("click", runSimulation);
 document.getElementById("resetBtn").addEventListener("click", function () {
      loadSampleData();
   algorithmSelect.value = "fcfs";
+  updateMode();
   tqInput.value = 4;
   tqGroup.classList.add("hidden");
   errorBox.classList.add("hidden");
@@ -235,6 +238,7 @@ document.getElementById("clearBtn").addEventListener("click", function () {
 });
 
 algorithmSelect.addEventListener("change", function () {
+  updateMode();
    if (algorithmSelect.value === "rr") tqGroup.classList.remove("hidden");
   else tqGroup.classList.add("hidden");
 });
@@ -259,3 +263,13 @@ document.getElementById("closeHelp").addEventListener("click", function () {
 });
 
 
+
+
+function updateMode() {
+  var mode = document.getElementById("mode");
+  var algorithm = algorithmSelect.value;
+  mode.disabled = algorithm === "fcfs" || algorithm === "rr";
+  if (mode.disabled) mode.value = algorithm === "rr" ? "pre" : "non";
+}
+
+updateMode();

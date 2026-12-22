@@ -1,7 +1,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   background: #f1f1f1;
   color: #181818;
   line-height: 1.5;
@@ -168,3 +168,6 @@ header { position: relative; padding-right: 55px; padding-left: 55px; }
 #resultTable th, #resultTable td { padding: 8px; }
 #output .stat { background: #e0e0e0; border: 0; padding: 10px; }
 #output .stat strong { font-size: 18px; color: #222222; }
+
+h1, h2 { font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+button, input, select { font-family: inherit; }
