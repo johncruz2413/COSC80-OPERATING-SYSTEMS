@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Scheduling Simulator</title>
+   <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header><h1>CPU Scheduling Simulator</h1><button type="button" id="openHelp" class="help-btn" aria-label="Help" title="Help">?</button></header>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><h2 id="helpTitle">Help</h2><p>A web-based simulator that shows how FCFS, SJF, Priority, and Round Robin scheduling
+        algorithms execute processes. Enter the process data, choose an algorithm, and run the
+       simulation to see the Gantt chart and the computed CT, TAT, and WT. All times are in milliseconds (ms).</p><button type="button" id="closeHelp" class="btn">Close</button></dialog>
+
+  <main>
+
+       <section class="card">
+      <h2>Process Input</h2>
+      <div class="table-wrap">
+         <table id="processTable">
+          <thead>
+            <tr>
+              <th>Process</th>
+                 <th>Arrival Time (ms)</th>
+                 <th>Burst Time (ms)</th>
+              <th>Priority</th>
+              <th>Action</th>
+             </tr>
+          </thead>
+          <tbody id="processBody"></tbody>
+        </table>
+        </div>
+      <button type="button" id="addBtn" class="btn secondary">+ Add Process</button>
+      <p class="note">Priority: 1 = highest priority.</p>
+    </section>
+
+
+
+
+       <section class="card">
+      <h2>Simulation Settings</h2>
+       <div class="settings">
+        <div class="field">
+          <label for="algorithm">Algorithm</label>
+          <select id="algorithm">
+             <option value="fcfs">First Come, First Served (FCFS)</option>
+            <option value="sjf">Shortest Job First (SJF) – Non-preemptive</option>
+            <option value="priority">Priority – Non-preemptive</option>
+              <option value="rr">Round Robin (RR) – Preemptive</option>
+          </select>
+        </div>
+         <div class="field hidden" id="tqGroup">
+          <label for="timeQuantum">Time Quantum (ms)</label>
+          <input type="number" id="timeQuantum" min="1" step="1" value="4">
+           </div>
+        </div>
+         <div class="buttons">
+        <button type="button" id="runBtn" class="btn primary">Run Simulation</button>
+        <button type="button" id="resetBtn" class="btn secondary">Reset to Sample</button>
+        <button type="button" id="clearBtn" class="btn danger">Clear All</button>
+         </div>
+       <div id="errorBox" class="error hidden"></div>
+      </section>
+
+
+
+    <dialog id="resultsDialog"><div class="dialog-header"><h2>Simulation Output</h2><button type="button" id="closeResults" class="btn secondary" aria-label="Close simulation output">Close ×</button></div><section id="output" class="hidden">
+      <div class="card">
+        <h2 id="ganttTitle">Gantt Chart</h2>
+        <div class="gantt-wrap">
+            <div id="gantt" class="gantt"></div>
+          </div>
+        <p class="note">Gray blocks = CPU idle. Time markers are in ms.</p>
+      </div>
+
+      <div class="card">
+        <h2>Results</h2>
+        <div class="table-wrap">
+          <table id="resultTable">
+               <thead>
+              <tr>
+                <th>Process</th>
+                <th>AT (ms)</th>
+                 <th>BT (ms)</th>
+                <th>Priority</th>
+                <th>CT (ms)</th>
+                <th>TAT (ms)</th>
+                 <th>WT (ms)</th>
+                </tr>
+            </thead>
+            <tbody id="resultBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Summary</h2>
+        <div class="summary">
+            <div class="stat"><span>Total Waiting Time (TWT)</span><strong id="twt"></strong></div>
+          <div class="stat"><span>Average Waiting Time (AWT)</span><strong id="awt"></strong></div>
+           <div class="stat"><span>Total Turnaround Time (TTAT)</span><strong id="ttat"></strong></div>
+          <div class="stat"><span>Average Turnaround Time (ATAT)</span><strong id="atat"></strong></div>
+         </div>
+        <p class="note">TAT = CT − AT &nbsp;|&nbsp; WT = TAT − BT &nbsp;|&nbsp; Averages = Total ÷ number of processes</p>
+      </div>
+       </section></dialog>
+   </main>
+
+  <footer>COSC80 – Operating Systems | Final Group Project</footer>
+
+  <script src="../js/scheduler.js"></script>
+   <script src="../js/app.js"></script>
+</body>
+</html>
+
+
+
+
